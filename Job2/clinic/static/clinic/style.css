@@ -1,0 +1,4 @@
+body { background: #f6f8f7; }
+.form-card { max-width: 720px; margin: 1rem auto; padding: 2rem; background: #fff; border-radius: 14px; box-shadow: 0 3px 18px rgba(0,0,0,.06); }
+.form-card h2 { margin-bottom: 1.25rem; color: #167347; }
+.card { border: 0; box-shadow: 0 2px 12px rgba(0,0,0,.05); }

@@ -1,0 +1,16 @@
+View departments	GET /api/departments/
+View doctors	GET /api/doctors/
+Search doctors	GET /api/doctors/?search=amina
+Filter specialization	GET /api/doctors/?specialization=Skin
+Filter availability	GET /api/doctors/?is_available=true
+Second page	GET /api/doctors/?page=2
+Register patient	POST /api/register/
+Obtain token	POST /api/token/
+Create appointment	POST /api/appointments/
+
+Page	Address
+Website	http://127.0.0.1:8000/
+API homepage	http://127.0.0.1:8000/api/
+Department API	http://127.0.0.1:8000/api/departments/
+Doctor API	http://127.0.0.1:8000/api/doctors/
+Admin panel	http://127.0.0.1:8000/admin/

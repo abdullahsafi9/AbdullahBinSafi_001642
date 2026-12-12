@@ -1,0 +1,9 @@
+{% extends "clinic/base.html" %}
+{% block title %}Enquiry Received | Green Life Clinic{% endblock %}
+{% block content %}
+<div class="alert alert-success p-4" role="status">
+    <h1 class="h3">Thank you, {{ name|title }}!</h1>
+    <p class="mb-0">Your enquiry form has been validated successfully. This demonstration does not store or email the enquiry.</p>
+</div>
+<a href="{% url 'clinic:home' %}" class="btn btn-success">Return home</a>
+{% endblock %}

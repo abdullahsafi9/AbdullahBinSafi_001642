@@ -1,0 +1,11 @@
+{% extends "clinic/base.html" %}
+{% block title %}About | Green Life Clinic{% endblock %}
+{% block content %}
+<div class="content-panel p-4 p-md-5 rounded-4">
+    <span class="eyebrow">ABOUT US</span>
+    <h1 class="section-title mt-2">Green Life Clinic</h1>
+    <p class="lead">Your health and well-being are important to us.</p>
+    <p>Green Life Clinic provides a simple doctor directory so patients can find doctors by name, department and specialization, review availability and contact the clinic with an enquiry.</p>
+    <a href="{% url 'clinic:doctor_list' %}" class="btn btn-success">Explore our doctors</a>
+</div>
+{% endblock %}

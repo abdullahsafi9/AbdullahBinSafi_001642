@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Account activation</title></head>
+<body style="font-family:Arial,sans-serif;max-width:650px;margin:70px auto;padding:25px">
+{% if success %}
+    <h1>Account activated</h1>
+    <p>Your Green Life Clinic patient account is now active. You can request an API token using your username and password.</p>
+    <p>Token endpoint: <code>/api/token/</code></p>
+{% else %}
+    <h1>Activation link invalid or expired</h1>
+    <p>Please contact Green Life Clinic for assistance.</p>
+{% endif %}
+</body>
+</html>

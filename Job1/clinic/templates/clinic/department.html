@@ -1,0 +1,19 @@
+{% extends "clinic/base.html" %}
+{% block title %}{{ department }} | Green Life Clinic{% endblock %}
+{% block content %}
+<h1 class="section-title">{{ department|title }}</h1>
+<p class="text-secondary">Doctors in this department.</p>
+<div class="row g-3">
+{% for doctor in doctors %}
+<div class="col-md-6 col-lg-4">
+    <div class="card doctor-card h-100"><div class="card-body">
+        <h5>{{ doctor.name|title }}</h5>
+        <p class="mb-1">Specialization: {{ doctor.specialization|capfirst }}</p>
+        <p class="mb-1">Consultation fee: BDT {{ doctor.fee|floatformat:0 }}</p>
+        <p>Availability: {% if doctor.available %}<span class="text-success fw-semibold">Yes</span>{% else %}<span class="text-danger fw-semibold">No</span>{% endif %}</p>
+        <a href="{% url 'clinic:doctor_detail' doctor.id %}" class="btn btn-outline-success">View details</a>
+    </div></div>
+</div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+# Run these commands after activating the virtual environment:
+python manage.py shell
+
+# 1. Import the models
+from clinic.models import Department, Doctor, PatientProfile, AppointmentRequest
+from django.contrib.auth.models import User
+from datetime import date
+from decimal import Decimal
+
+# 2. Create one department (single record)
+medicine = Department.objects.create(name="Medicine", floor=2)
+
+# 3. Create more departments (multiple records)
+Department.objects.bulk_create([
+    Department(name="Child Care", floor=3),
+    Department(name="Skin Care", floor=4),
+    Department(name="Eye Care", floor=5),
+])
+
+# 4. Read/list all departments
+Department.objects.all()
+
+# 5. Create a doctor linked to the Medicine department
+medicine = Department.objects.get(name="Medicine")
+doctor1 = Doctor.objects.create(
+    name="Ayesha Rahman", department=medicine, specialization="Medicine",
+    joining_date=date(2022, 1, 10), consultation_fee=Decimal("800.00"), is_available=True
+)
+
+# 6. Create several doctors (first get the related department objects)
+child = Department.objects.get(name="Child Care")
+skin = Department.objects.get(name="Skin Care")
+Doctor.objects.create(name="Imran Hossain", department=child, specialization="Child", joining_date=date(2021, 5, 1), consultation_fee=Decimal("900.00"), is_available=True)
+Doctor.objects.create(name="Nusrat Jahan", department=skin, specialization="Skin", joining_date=date(2020, 3, 15), consultation_fee=Decimal("1000.00"), is_available=False)
+
+# 7. Related records: doctors belonging to a department
+medicine.doctors.all()
+Department.objects.get(name="Child Care").doctors.all()
+
+# 8. Count doctors and count available doctors
+Doctor.objects.count()
+Doctor.available_doctors.count()
+
+# 9. Order doctors by name, fee, or joining date
+Doctor.objects.order_by("name")
+Doctor.objects.order_by("-consultation_fee")
+Doctor.objects.order_by("joining_date")
+
+# 10. Update a doctor
+Doctor.objects.filter(name="Ayesha Rahman").update(consultation_fee=Decimal("850.00"))
+
+# 11. Update a department
+Department.objects.filter(name="Medicine").update(floor=1)
+
+# 12. Delete a doctor (only if no appointment references that doctor)
+# Doctor.objects.get(name="Nusrat Jahan").delete()
+
+# 13. Create a patient user and profile for testing
+patient, created = User.objects.get_or_create(username="patient01", defaults={"email": "patient01@example.com"})
+if created:
+    patient.set_password("ChangeThisPassword123!")
+    patient.save()
+PatientProfile.objects.get_or_create(user=patient, defaults={"phone": "+8801712345678", "address": "Mirpur, Dhaka"})
+
+# 14. Create an appointment request
+# appointment = AppointmentRequest.objects.create(patient=patient, doctor=doctor1, appointment_date=date(2027, 1, 5), problem="Fever")
+
+# 15. Query appointments with related patient and doctor data
+# AppointmentRequest.objects.select_related("patient", "doctor", "doctor__department")
+
+# 16. Update an appointment status
+# AppointmentRequest.objects.filter(pk=1).update(status="Approved")
+
+# 17. Delete an appointment request
+# AppointmentRequest.objects.filter(pk=1).delete()
+
+# 18. Exit the shell
+exit()

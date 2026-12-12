@@ -1,0 +1,56 @@
+{% extends "clinic/base.html" %}
+{% block title %}Home | Green Life Clinic{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-4 p-md-5 mb-5">
+    <div class="row align-items-center g-4">
+        <div class="">
+            <span class="eyebrow">WELCOME TO GREEN LIFE CLINIC</span>
+            <h1 class="display-5 fw-bold mt-2">Find the right doctor for your health.</h1>
+            <p class="lead mb-4">Explore our doctors, check their departments and availability, and send us your enquiry.</p>
+           
+        </div>
+        
+    </div>
+</section>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div><h2 class="section-title mb-1">Meet Our Doctors</h2><p class="text-secondary mb-0">Meet our medical professionals.</p></div>
+    <div class="col-lg-4 text-center">
+        <div class="hero-stat"><strong>{{ available_count }}</strong><span>Doctors currently available</span></div>
+    </div>
+</div>
+<div class="row g-3">
+    {% for doctor in doctors %}
+    <div class="col-md-6 col-xl-3">
+        <div class="card doctor-card h-100">
+            <div class="card-body">
+               
+                <h5 class="card-title mt-3">{{ doctor.name|title }}</h5>
+                <p class="text-secondary small mb-1">{{ doctor.department|title }}</p>
+                <p class="mb-3">Specialization: <strong>{{ doctor.specialization|capfirst }}</strong></p>
+                {% if doctor.available %}
+                    <span class="badge text-bg-success">Available</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">Not available</span>
+                {% endif %}
+                <a href="{% url 'clinic:doctor_detail' doctor.id %}" class="btn btn-sm btn-outline-success d-block mt-3">View details</a>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    {% empty %}
+    <p>No doctors have been added.</p>
+    {% endfor %}
+    <a href="{% url 'clinic:doctor_list' %}" class="btn btn-outline-success">View all doctors</a>
+</div>
+<section class="mt-5">
+    <h2 class="section-title mb-3">Our Medical Departments</h2>
+    <div class="d-flex flex-wrap gap-2">
+        {% for department in departments %}
+            <a class="btn btn-light border" href="{% url 'clinic:department' department|slugify %}">{{ department|title }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
